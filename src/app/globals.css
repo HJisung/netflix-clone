@@ -1,0 +1,11 @@
+@import "tailwindcss";
+:root { --nf-bg: #000; --nf-bg-soft: #0b0b0b; --nf-surface: #141414; --nf-surface-elevated: #1f1f1f; --nf-border: #2a2a2a; --nf-red: #e50914; --nf-red-hover: #f6121d; --nf-text: #fff; --nf-text-muted: #b3b3b3; --nf-text-subtle: #808080; }
+@theme inline { --color-nf-bg: var(--nf-bg); --color-nf-soft: var(--nf-bg-soft); --color-nf-surface: var(--nf-surface); --color-nf-elevated: var(--nf-surface-elevated); --color-nf-border: var(--nf-border); --color-nf-red: var(--nf-red); --color-nf-red-hover: var(--nf-red-hover); --color-nf-text: var(--nf-text); --color-nf-muted: var(--nf-text-muted); --color-nf-subtle: var(--nf-text-subtle); --font-sans: var(--font-geist), Inter, Pretendard, system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html { background: var(--nf-bg); color-scheme: dark; scroll-behavior: smooth; }
+body { margin: 0; background: var(--nf-bg); color: var(--nf-text); font-family: var(--font-geist), Inter, Pretendard, system-ui, sans-serif; }
+button, a { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--nf-red); outline-offset: 3px; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }

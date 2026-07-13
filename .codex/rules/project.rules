@@ -1,0 +1,126 @@
+# Safe project checks
+prefix_rule(
+    pattern = ["npm", "run", ["lint", "build"]],
+    decision = "allow",
+    justification = "Lint and build checks are safe and required after frontend changes.",
+)
+
+prefix_rule(
+    pattern = ["npm", "install"],
+    decision = "prompt",
+    justification = "Dependency installation changes lock files and should be reviewed.",
+)
+
+# Safe git read commands
+prefix_rule(
+    pattern = ["git", "status"],
+    decision = "allow",
+    justification = "Checking repository status is safe.",
+)
+
+prefix_rule(
+    pattern = ["git", "diff"],
+    decision = "allow",
+    justification = "Viewing diffs is safe.",
+)
+
+prefix_rule(
+    pattern = ["git", "log"],
+    decision = "allow",
+    justification = "Viewing commit history is safe.",
+)
+
+# Git commit workflow
+prefix_rule(
+    pattern = ["git", "add"],
+    decision = "allow",
+    justification = "Staging files is allowed after task completion.",
+)
+
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "allow",
+    justification = "Creating local commits is allowed after successful verification.",
+)
+
+# Do not push automatically
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Pushing to remote must be confirmed by the user.",
+)
+
+# Destructive git commands require confirmation
+prefix_rule(
+    pattern = ["git", "reset"],
+    decision = "prompt",
+    justification = "Git reset can discard work and must be confirmed.",
+)
+
+prefix_rule(
+    pattern = ["git", "clean"],
+    decision = "prompt",
+    justification = "Git clean can delete untracked files and must be confirmed.",
+)
+
+prefix_rule(
+    pattern = ["git", "checkout"],
+    decision = "prompt",
+    justification = "Git checkout can overwrite working tree changes and should be confirmed.",
+)
+
+prefix_rule(
+    pattern = ["git", "restore"],
+    decision = "prompt",
+    justification = "Git restore can discard file changes and must be confirmed.",
+)
+
+# Folder/file creation
+prefix_rule(
+    pattern = ["mkdir"],
+    decision = "allow",
+    justification = "Creating directories is allowed.",
+)
+
+prefix_rule(
+    pattern = ["New-Item"],
+    decision = "allow",
+    justification = "Creating files or directories is allowed.",
+)
+
+# Deletion commands require confirmation
+prefix_rule(
+    pattern = ["rm"],
+    decision = "prompt",
+    justification = "Deletion must be confirmed by the user.",
+)
+
+prefix_rule(
+    pattern = ["del"],
+    decision = "prompt",
+    justification = "Deletion must be confirmed by the user.",
+)
+
+prefix_rule(
+    pattern = ["erase"],
+    decision = "prompt",
+    justification = "Deletion must be confirmed by the user.",
+)
+
+prefix_rule(
+    pattern = ["rmdir"],
+    decision = "prompt",
+    justification = "Directory deletion must be confirmed by the user.",
+)
+
+prefix_rule(
+    pattern = ["rd"],
+    decision = "prompt",
+    justification = "Directory deletion must be confirmed by the user.",
+)
+
+prefix_rule(
+    pattern = ["Remove-Item"],
+    decision = "prompt",
+    justification = "PowerShell deletion must be confirmed by the user.",
+)
